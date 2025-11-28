@@ -1,0 +1,20 @@
+#!/bin/bash
+# Game Name Generator
+# Created by: Nicolas Niedersuess
+# A simple command-line interface for generating video game names
+
+SCRIPT_DIR="/Users/nicolasniedersuess/Desktop/GName-LLM"
+
+if [ -z "$1" ]; then
+    echo "🎮 Video Game Name Generator"
+    echo ""
+    read -p "Describe your game: " description
+    if [ -z "$description" ]; then
+        echo "No description provided. Exiting."
+        exit 1
+    fi
+    python3 "$SCRIPT_DIR/.venv/game_name_generator.py" "$description"
+else
+    python3 "$SCRIPT_DIR/.venv/game_name_generator.py" "$*"
+fi
+
